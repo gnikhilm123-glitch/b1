@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, Deepthi 🎂</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Poppins",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;
+      background:radial-gradient(circle at top,#ffb6ff 0,#b344ff 35%,#120024 100%);
+      color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;
+      padding:20px;
+    }
+    .card{
+      width:100%;max-width:900px;background:rgba(10,0,30,0.9);
+      border-radius:24px;box-shadow:0 20px 60px rgba(0,0,0,0.6);
+      padding:34px 24px 26px;position:relative;overflow:hidden;
+    }
+    .heart{
+      position:absolute;width:18px;height:18px;background:#ff6fb5;
+      transform:rotate(45deg);opacity:.6;animation:float 9s linear infinite;z-index:0;
+    }
+    .heart::before,.heart::after{
+      content:"";position:absolute;width:18px;height:18px;background:#ff6fb5;border-radius:50%;
+    }
+    .heart::before{top:-9px;left:0}
+    .heart::after{left:-9px;top:0}
+    @keyframes float{
+      0%{transform:translateY(0) rotate(45deg) scale(.8);opacity:.2}
+      50%{opacity:.8}
+      100%{transform:translateY(-480px) rotate(45deg) scale(1.3);opacity:0}
+    }
+    .heart:nth-child(1){left:10%;animation-duration:11s;animation-delay:0s}
+    .heart:nth-child(2){left:25%;animation-duration:13s;animation-delay:2s}
+    .heart:nth-child(3){left:40%;animation-duration:10s;animation-delay:4s}
+    .heart:nth-child(4){left:60%;animation-duration:14%;animation-delay:1s}
+    .heart:nth-child(5){left:75%;animation-duration:12s;animation-delay:3s}
+    .heart:nth-child(6){left:90%;animation-duration:15s;animation-delay:5s}
+    .content{position:relative;z-index:2}
+    .tag{
+      display:inline-flex;align-items:center;gap:6px;
+      background:linear-gradient(90deg,rgba(255,111,181,.15),rgba(255,201,71,.12));
+      color:#ffd7ff;padding:6px 14px;border-radius:999px;font-size:12px;
+      letter-spacing:.08em;text-transform:uppercase;
+      border:1px solid rgba(255,255,255,.12);margin-bottom:16px;
+    }
+    .tag-dot{
+      width:7px;height:7px;border-radius:50%;background:#ff6fb5;
+      box-shadow:0 0 12px rgba(255,111,181,.9);
+    }
+    h1{
+      font-size:clamp(28px,4vw,38px);margin-bottom:12px;
+      background:linear-gradient(90deg,#ffe8ff,#ffb3ff,#ffe470);
+      -webkit-background-clip:text;color:transparent;
+    }
+    .subtitle{
+      font-size:15px;color:#f5d2ff;max-width:520px;line-height:1.7;margin-bottom:18px;
+    }
+    .main-text{
+      font-size:15px;line-height:1.8;color:#f8dfff;white-space:pre-line;
+    }
+    .nav-row{
+      margin-top:26px;display:flex;flex-wrap:wrap;gap:10px;
+    }
+    .btn{
+      border-radius:999px;padding:9px 18px;font-size:12px;
+      display:inline-flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer;
+    }
+    .btn-primary{
+      background:linear-gradient(120deg,#ff6fb5,#ffc447);color:#2b042e;
+      font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+      box-shadow:0 12px 30px rgba(0,0,0,.65);border:none;
+    }
+    .btn-outline{
+      border:1px solid rgba(255,255,255,.4);color:#ffe8ff;background:transparent;
+    }
+    .btn-primary:hover{
+      transform:translateY(-1px) scale(1.02);
+      filter:brightness(1.03);
+      box-shadow:0 16px 38px rgba(0,0,0,.75);
+    }
+    .btn-outline:hover{background:rgba(255,255,255,.1)}
+    .page-label{
+      margin-top:14px;font-size:11px;color:#f4d3ff;opacity:.9;
+    }
+    section{display:none}
+    section.active{display:block}
+
+    /* Click‑to‑blow cake (Page 4) */
+    .cake-wrapper{
+      margin:24px auto 0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      cursor:pointer;
+    }
+    .cake{
+      width:120px;
+      height:70px;
+      background:#ff9bb3;
+      border-radius:10px 10px 6px 6px;
+      position:relative;
+      box-shadow:0 8px 18px rgba(0,0,0,.5);
+      overflow:visible;
+    }
+    .cake::before{
+      content:"";
+      position:absolute;
+      left:0;right:0;top:-10px;
+      margin:auto;
+      width:110px;
+      height:24px;
+      background:#ffe4f0;
+      border-radius:50%;
+      box-shadow:0 10px 0 #ff9bb3;
+    }
+    .candle{
+      position:absolute;
+      width:10px;
+      height:32px;
+      background:#fff;
+      border-radius:4px;
+      left:0;right:0;margin:auto;
+      top:-32px;
+      box-shadow:inset 0 0 0 2px rgba(0,0,0,.06);
+      background-image:linear-gradient(180deg,#fff 0,#ffd2e8 100%);
+    }
+    .flame{
+      position:absolute;
+      left:50%;
+      transform:translateX(-50%);
+      bottom:32px;
+      width:12px;
+      height:18px;
+      background:radial-gradient(circle at 30% 20%,#fff 0,#ffe082 35%,#ffb300 70%,transparent 72%);
+      border-radius:50% 50% 50% 50%;
+      animation:flicker .7s infinite alternate;
+      transform-origin:50% 100%;
+    }
+    @keyframes flicker{
+      0%{transform:translateX(-50%) scale(1) rotate(-3deg);opacity:.9}
+      100%{transform:translateX(-50%) scale(1.08) rotate(3deg);opacity:1}
+    }
+    .cake-message{
+      margin-top:12px;
+      font-size:13px;
+      color:#fce5ff;
+      text-align:center;
+      display:none;
+    }
+    .cake-wrapper.blown .flame{
+      opacity:0;
+      transform:translateX(-50%) translateY(-4px) scale(.6);
+      animation:none;
+    }
+    .cake-wrapper.blown .cake-message{
+      display:block;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="heart"></div><div class="heart"></div><div class="heart"></div>
+    <div class="heart"></div><div class="heart"></div><div class="heart"></div>
+
+    <div class="content">
+      <!-- PAGE 1 -->
+      <section id="page1" class="active">
+        <div class="tag">
+          <span class="tag-dot"></span>
+          Birthday mode: ON 🎉
+        </div>
+
+        <h1>Happy Birthday, Deepthi ✨</h1>
+        <p class="subtitle">
+          Today is officially YOUR day, and this little website exists for one reason: to celebrate you and how special you are to me.
+        </p>
+
+        <p class="main-text">
+          Take a deep breath, smile, and remember this:
+          today you’re not just getting older, you’re getting even more legendary.
+        </p>
+
+        <div class="nav-row">
+          <button class="btn btn-primary" onclick="showPage(2)">Next: Wishes for You →</button>
+        </div>
+
+        <p class="page-label">Page 1 of 4 · Just a small birthday hello to start with.</p>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section id="page2">
+        <div class="tag">
+          <span class="tag-dot"></span>
+          Birthday wishes
+        </div>
+
+        <h1>Wishes For Your New Year ✨</h1>
+        <p class="subtitle">
+          If I could pack your whole year into a few wishes, this is what I’d choose for you.
+        </p>
+
+        <p class="main-text">
+          I wish you a year where your heart feels lighter, your smile comes easier,
+          and your dreams stop feeling far away.
+
+          I wish you random little miracles, quiet wins no one sees but you,
+          and loud victories that make you want to dance in the middle of the day.
+
+          I wish you people who treat you gently, conversations that feel like home,
+          and moments where you suddenly realize, “Wow, I’m actually happy right now.”
+
+          And more than anything, I wish that whenever life gets heavy,
+          you always remember how loved, wanted, and important you are — especially to me.
+        </p>
+
+        <div class="nav-row">
+          <button class="btn btn-outline" onclick="showPage(1)">← Back</button>
+          <button class="btn btn-primary" onclick="showPage(3)">Next: My Message →</button>
+        </div>
+
+        <p class="page-label">Page 2 of 4 · Birthday wishes straight from my heart.</p>
+      </section>
+
+      <!-- PAGE 3 (YOUR MESSAGE) -->
+      <section id="page3">
+        <div class="tag">
+          <span class="tag-dot"></span>
+          From me to you
+        </div>
+
+        <h1>My Little Birthday Note To You 🫶</h1>
+        <p class="subtitle">
+          This part is just me talking to you, the way I would if we were sitting together.
+        </p>
+
+        <p class="main-text">
+          Hey Deepthi,
+
+          I don’t think you fully realize how much you mean to me.
+          You’ve seen my chaos, my overthinking, my “I’m fine” lies —
+          and somehow you still stay, still care, still show up.
+
+          Thank you for every late‑night rant, every “text me when you reach home,”
+          every time you made me laugh when I really wanted to cry.
+
+          I’m so proud of the person you are becoming,
+          and I feel genuinely lucky that I get a front‑row seat to your life.
+
+          On your birthday, I just want you to know:
+          no matter how messy, loud, or confusing life gets,
+          you will always have me — cheering for you, defending you,
+          and choosing you as my best friend, again and again.
+
+          Happy birthday, you beautiful human.
+        </p>
+
+        <div class="nav-row">
+          <button class="btn btn-outline" onclick="showPage(2)">← Back</button>
+          <button class="btn btn-primary" onclick="showPage(4)">Next: Blow the candles →</button>
+        </div>
+
+        <p class="page-label">Page 3 of 4 · A personal birthday letter from me.</p>
+      </section>
+
+      <!-- PAGE 4 (CLICKABLE CAKE) -->
+      <section id="page4">
+        <div class="tag">
+          <span class="tag-dot"></span>
+          Make a wish
+        </div>
+
+        <h1>Time To Blow The Candles 🎂</h1>
+        <p class="subtitle">
+          One last tiny surprise: tap the cake to blow out the candle and lock in your birthday wish.
+        </p>
+
+        <div class="cake-wrapper" onclick="blowCandle()">
+          <div class="cake">
+            <div class="candle">
+              <div class="flame"></div>
+            </div>
+          </div>
+          <div class="cake-message">
+            Whatever you wished for, I hope the universe is already working on it for you. 💖
+          </div>
+        </div>
+
+        <div class="nav-row">
+          <button class="btn btn-outline" onclick="showPage(3)">← Back</button>
+          <button class="btn btn-primary" onclick="showPage(1)">Back to first page ↻</button>
+        </div>
+
+        <p class="page-label">Page 4 of 4 · A little cake and a secret wish.</p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function showPage(n){
+      document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+      document.getElementById("page"+n).classList.add("active");
+    }
+
+    function blowCandle(){
+      const wrap = document.querySelector("#page4 .cake-wrapper");
+      wrap.classList.add("blown");
+    }
+  </script>
+</body>
+</html>
